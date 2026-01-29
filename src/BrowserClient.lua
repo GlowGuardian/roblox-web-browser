@@ -97,6 +97,18 @@ outputBox.TextYAlignment = Enum.TextYAlignment.Top
 outputBox.TextWrapped = true
 outputBox.Parent = frame
 
+local function toDisplayText(payload)
+    if typeof(payload) == "table" then
+        if payload.html then
+            return payload.html
+        end
+
+        return payload.text or ""
+    end
+
+    return tostring(payload)
+end
+
 local function requestUrl(url)
     statusLabel.Text = "Loading..."
 
@@ -112,11 +124,11 @@ local function requestUrl(url)
 
     if response.success then
         statusLabel.Text = "Loaded"
-        outputBox.Text = response.data
+        outputBox.Text = toDisplayText(response.data)
         pushHistory(url)
     else
         statusLabel.Text = "Error"
-        outputBox.Text = response.data
+        outputBox.Text = toDisplayText(response.data)
     end
 end
 

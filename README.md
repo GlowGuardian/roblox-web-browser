@@ -4,7 +4,7 @@ This repo contains a simple Roblox Studio setup that simulates a lightweight web
 
 - Lets a player enter a URL.
 - Fetches the page contents with `HttpService`.
-- Displays a cleaned, readable text preview.
+- Returns raw HTML (optional) and displays a cleaned, readable text preview.
 - Supports basic back/forward history.
 
 > ⚠️ For safety, Roblox games should use an allowlist of URLs or a proxy service. This project includes an allowlist check that you can customize.
@@ -27,7 +27,7 @@ This repo contains a simple Roblox Studio setup that simulates a lightweight web
 
 ## Files
 
-- `src/BrowserConfig.lua`: URL allowlist and text cleanup settings.
+- `src/BrowserConfig.lua`: URL allowlist, HTML return toggle, and text cleanup settings.
 - `src/BrowserService.lua`: Server-side HTTP fetching + sanitization.
 - `src/BrowserServer.lua`: Server-side RemoteFunction handler.
 - `src/BrowserClient.lua`: Client UI and browsing interactions.
@@ -35,4 +35,5 @@ This repo contains a simple Roblox Studio setup that simulates a lightweight web
 ## Notes
 
 - This is a **text-only** browser. Roblox games cannot render arbitrary websites or run JavaScript.
+- Set `BrowserConfig.ReturnRawHtml` to `true` if you want the server to return raw HTML so you can parse/construct UI in Roblox.
 - Consider hosting a safe proxy API if you need to transform HTML into a readable format.

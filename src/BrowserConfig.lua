@@ -17,4 +17,7 @@ BrowserConfig.CleanupPatterns = {
     "<[^>]+>",
 }
 
+-- When true, the server will return raw HTML in addition to cleaned text.
+BrowserConfig.ReturnRawHtml = true
+
 return BrowserConfig

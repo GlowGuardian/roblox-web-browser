@@ -70,7 +70,15 @@ function BrowserService.Fetch(url)
         return false, "Failed to fetch URL: " .. tostring(response)
     end
 
-    return true, cleanupText(response)
+    local payload = {
+        text = cleanupText(response),
+    }
+
+    if BrowserConfig.ReturnRawHtml then
+        payload.html = response
+    end
+
+    return true, payload
 end
 
 return BrowserService
